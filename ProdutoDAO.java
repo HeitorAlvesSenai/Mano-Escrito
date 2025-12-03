@@ -3,6 +3,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProdutoDAO {
+    // ---------------------------------------------------------
+    // MÉTODO 1 — Verificar se o nome do produto já existe
+    // Importante para não ter dois produtos iguais
+    // ---------------------------------------------------------
     public boolean produtoExiste(String nome) {
         String sql = "SELECT id FROM produtos WHERE nome = ? LIMIT 1";
         try (Connection conn = Conexao.getConnection();
@@ -18,15 +22,21 @@ public class ProdutoDAO {
             return false;
         }
     }
-
+    
+    // ---------------------------------------------------------
+    // MÉTODO 2 —Cadastrar com verificação
+    // ---------------------------------------------------------
     public boolean cadastrar(Produto produto) {
         if (produtoExiste(produto.getNome())) {
-            System.out.println("Erro: Esse produto já está cadsatrado!");
+            System.out.println("Erro: Esse produto já está cadastrado!");
             return false;
         }
         return inserir(produto);
     }
 
+    // ---------------------------------------------------------
+    // MÉTODO 3 — Inserir produto (CREATE)
+    // ---------------------------------------------------------
     public boolean inserir(Produto produto) {
         String sql = "INSERT INTO produtos (nome, preco) VALUES (?, ?)";
 
@@ -45,6 +55,9 @@ public class ProdutoDAO {
         }
     }
 
+    // ---------------------------------------------------------
+    // MÉTODO 4 — LISTAR TODOS
+    // ---------------------------------------------------------
     public List<Produto> listar () {
         List<Produto> lista = new ArrayList<>();
         String sql = "SELECT * FROM protudos";
@@ -67,6 +80,9 @@ public class ProdutoDAO {
         return lista;
     }
 
+    // ---------------------------------------------------------
+    // MÉTODO 5 — BUSCA POR ID
+    // ---------------------------------------------------------
     public Produto buscarPorId(int id) {
         String sql = "SELECT * FROM produtos WHERE id = ?";
         try (Connection conn = Conexao.getConnection();
@@ -88,6 +104,9 @@ public class ProdutoDAO {
         return null;
     }
 
+    // ---------------------------------------------------------
+    // MÉTODO 6 — ATUALIZAR PRODUTO
+    // ---------------------------------------------------------
     public boolean atualizar(Produto produto) {
         String sql = "UPDATE produtos SET nome = ?, preco = ? WHERE id = ?;";
         try (Connection conn = Conexao.getConnection();
@@ -105,6 +124,9 @@ public class ProdutoDAO {
         }
     }
 
+    // ---------------------------------------------------------
+    // MÉTODO 7 — DELETAR PRODUTO
+    // ---------------------------------------------------------
     public boolean deletar(int id) {
         String sql = "DELETE FROM produtos WHERE id = ?";
 
